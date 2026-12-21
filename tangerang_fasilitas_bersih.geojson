@@ -1,0 +1,2240 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "relation/16187440",
+      "properties": {
+        "@id": "relation/16187440",
+        "amenity": "school",
+        "name": "Sekolah SDN Sukasari 4, SDN Sukasari 5",
+        "type": "multipolygon",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6377822,
+          -6.1905777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/159810699",
+      "properties": {
+        "@id": "way/159810699",
+        "addr:city": "Kota Tangerang",
+        "addr:postcode": "15151",
+        "addr:street": "Jalan Ciledug Raya",
+        "amenity": "school",
+        "name": "SMAN 3 Kota Tangerang",
+        "operator": ", Karang Tengah, Kec. Karang Tengah, Kota Tangerang, Banten 15151",
+        "religion": "all",
+        "website": "sman3tgr.sch.id",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7036444,
+          -6.2247331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/159961187",
+      "properties": {
+        "@id": "way/159961187",
+        "addr:full": "Kp. Blok Wareng RT 003/004",
+        "amenity": "school",
+        "name": "SD LARANGAN SELATAN 1,2,3",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7265125,
+          -6.2480858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/230068165",
+      "properties": {
+        "@id": "way/230068165",
+        "addr:city": "Tangerang",
+        "addr:housename": "Sekolah Harapan Bangsa",
+        "addr:housenumber": "10",
+        "addr:postcode": "15117",
+        "addr:street": "Pulau Putri Raya",
+        "amenity": "school",
+        "name": "Sekolah Harapan Bangsa",
+        "operator": "Yayasan Pendidikan Harapan Bangsa",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6345828,
+          -6.2026218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/239436618",
+      "properties": {
+        "@id": "way/239436618",
+        "amenity": "university",
+        "name": "Universitas Buddhi Dharma",
+        "operator": "Peguruan Tinggi Buddhi",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6266612,
+          -6.1869834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343232836",
+      "properties": {
+        "@id": "way/343232836",
+        "amenity": "school",
+        "name": "Mutiara Bangsa School",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6848696,
+          -6.141871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/391854804",
+      "properties": {
+        "@id": "way/391854804",
+        "amenity": "school",
+        "building": "yes",
+        "name": "SMP Strada ST Maria Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6314813,
+          -6.171145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478742140",
+      "properties": {
+        "@id": "way/478742140",
+        "amenity": "college",
+        "building": "yes",
+        "name": "SMP Islam Terpadu An Nuqthah",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6489112,
+          -6.2062276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/500845785",
+      "properties": {
+        "@id": "way/500845785",
+        "amenity": "school",
+        "building": "yes",
+        "name": "GRANADA Islamic Heritage School",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6165039,
+          -6.208928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/502042717",
+      "properties": {
+        "@id": "way/502042717",
+        "amenity": "school",
+        "name": "SMK Bandara Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6956675,
+          -6.1125211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/541301006",
+      "properties": {
+        "@id": "way/541301006",
+        "addr:full": "Jalan Raya Qadr",
+        "amenity": "college",
+        "building": "yes",
+        "building:levels": "4",
+        "building:roof": "tile",
+        "building:structure": "confined_masonry",
+        "building:walls": "brick",
+        "name": "STIKES",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6183545,
+          -6.2260516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/666440237",
+      "properties": {
+        "@id": "way/666440237",
+        "amenity": "kindergarten",
+        "building": "school",
+        "name": "TK Pertiwi",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7035116,
+          -6.227711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/666588269",
+      "properties": {
+        "@id": "way/666588269",
+        "alt_name": "SDN Sudimara Timur 4 & 5",
+        "amenity": "school",
+        "building": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Sudimara Timur 4 & 5",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7136588,
+          -6.2319015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/707527075",
+      "properties": {
+        "@id": "way/707527075",
+        "addr:city": "Tangerang",
+        "addr:postcode": "15157",
+        "addr:street": "Jalan Raden Saleh Raya",
+        "amenity": "school",
+        "name": "TK SD SMP Budi Luhur",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7130716,
+          -6.2114508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/707527076",
+      "properties": {
+        "@id": "way/707527076",
+        "addr:city": "Karang Tengah",
+        "addr:postcode": "15158",
+        "addr:street": "Jalan Raden Saleh Raya",
+        "amenity": "school",
+        "building": "school",
+        "name": "SMA & SMK Budi Luhur",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7063334,
+          -6.2189915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/716013906",
+      "properties": {
+        "@id": "way/716013906",
+        "amenity": "school",
+        "name": "SMA Negeri 1 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6333657,
+          -6.1701827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/716015865",
+      "properties": {
+        "@id": "way/716015865",
+        "amenity": "school",
+        "name": "SMA Negeri 4 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6176053,
+          -6.1649627
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/716018241",
+      "properties": {
+        "@id": "way/716018241",
+        "amenity": "school",
+        "name": "SMA Negeri 2 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6390305,
+          -6.1753211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/716672368",
+      "properties": {
+        "@id": "way/716672368",
+        "amenity": "school",
+        "name": "SMA Negeri 10 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6649466,
+          -6.1913257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/846676614",
+      "properties": {
+        "@id": "way/846676614",
+        "alt_name": "SMPN Tangerang 13",
+        "amenity": "school",
+        "grades": "7-9",
+        "isced:level": "2",
+        "name": "SMP Negeri Tangerang 13",
+        "official_name": "Sekolah Menengah Pertama Negeri Tangerang 13",
+        "operator:type": "government",
+        "school:type_idn": "smp",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.63157,
+          -6.1918618
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/846679245",
+      "properties": {
+        "@id": "way/846679245",
+        "amenity": "school",
+        "name": "SMP Negeri 1 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6326859,
+          -6.1712973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/852685134",
+      "properties": {
+        "@id": "way/852685134",
+        "alt_name": "SDN Tangerang 15",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Tangerang 15",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6336455,
+          -6.1926165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/871540722",
+      "properties": {
+        "@id": "way/871540722",
+        "addr:city": "Tangerang",
+        "addr:housenumber": "KM 6,8",
+        "addr:postcode": "15136",
+        "addr:street": "JALAN GATOT SUBROTO",
+        "amenity": "school",
+        "area": "yes",
+        "name": "SMA Negeri 11 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5756141,
+          -6.2051698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/934252095",
+      "properties": {
+        "@id": "way/934252095",
+        "amenity": "university",
+        "name": "Universitas Islam Syekh Yusuf Tangerang",
+        "name:etymology:wikidata": "Q775069",
+        "name:etymology:wikipedia": "id:Yusuf Al-Makassari",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6365713,
+          -6.1897435
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1016777950",
+      "properties": {
+        "@id": "way/1016777950",
+        "amenity": "university",
+        "building": "yes",
+        "name": "Universitas Muhammadiyah Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6334901,
+          -6.171997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1046826032",
+      "properties": {
+        "@id": "way/1046826032",
+        "amenity": "school",
+        "building": "yes",
+        "name": "SMK Negeri 3 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6379343,
+          -6.1890724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1049821606",
+      "properties": {
+        "@id": "way/1049821606",
+        "amenity": "school",
+        "building": "yes",
+        "name": "SMPIT Yayasan Asy Syukriyyah Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6586057,
+          -6.1868513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1049862709",
+      "properties": {
+        "@id": "way/1049862709",
+        "amenity": "school",
+        "building": "yes",
+        "name": "MA Negeri 14 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6558173,
+          -6.1484288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1063350619",
+      "properties": {
+        "@id": "way/1063350619",
+        "amenity": "school",
+        "name": "SMP Negeri 12 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5995161,
+          -6.1707781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1063754985",
+      "properties": {
+        "@id": "way/1063754985",
+        "amenity": "school",
+        "name": "SD Negeri 4 Gembor",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5729384,
+          -6.1845933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1070106126",
+      "properties": {
+        "@id": "way/1070106126",
+        "addr:street": "JL. HOS Cokroaminoto",
+        "amenity": "school",
+        "name": "SMK Budi Mulia",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7137349,
+          -6.2272715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1090450394",
+      "properties": {
+        "@id": "way/1090450394",
+        "amenity": "college",
+        "name": "Politeknik Ilmu Pemasyarakatan & Politeknik Imigrasi",
+        "operator": "Kementerian Hukum dan HAM",
+        "short_name": "Poltekip & Poltekim",
+        "website": "https://poltekim.ac.id",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6419643,
+          -6.1734469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1104123965",
+      "properties": {
+        "@id": "way/1104123965",
+        "alt_name": "SDN Panunggangan 1",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Panunggangan 1",
+        "official_name": "Sekolah Dasar Negeri Panunggangan 1",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6275364,
+          -6.2175586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1104123966",
+      "properties": {
+        "@id": "way/1104123966",
+        "amenity": "school",
+        "name": "SDH Lippo Village",
+        "official_name": "Sekolah Dian Harapan Lippo Village",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6271139,
+          -6.2180132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1153736164",
+      "properties": {
+        "@id": "way/1153736164",
+        "amenity": "school",
+        "grades": "10-12",
+        "name": "SMAN 9 Tangerang",
+        "official_name": "Sekolah Menengah Atas Negeri 9 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6715728,
+          -6.2126994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1153739778",
+      "properties": {
+        "@id": "way/1153739778",
+        "alt_name": "SMPN 24 Tangerang",
+        "amenity": "school",
+        "grades": "7-9",
+        "isced:level": "2",
+        "name": "SMP Negeri 24 Tangerang",
+        "operator:type": "government",
+        "school:type_idn": "smp",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7027873,
+          -6.2018515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1188527651",
+      "properties": {
+        "@id": "way/1188527651",
+        "alt_name": "SMPN 9 Kota Tangerang",
+        "amenity": "school",
+        "education": "school",
+        "grades": "7-9",
+        "isced:level": "2",
+        "name": "SMP Negeri 9 Kota Tangerang",
+        "operator:type": "government",
+        "school:type_idn": "smp",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.592749,
+          -6.1717952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1188527653",
+      "properties": {
+        "@id": "way/1188527653",
+        "alt_name": "SDN Total Persada",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Total Persada",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5833948,
+          -6.1714215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1188529016",
+      "properties": {
+        "@id": "way/1188529016",
+        "amenity": "school",
+        "name": "TK, SD, SMP Baithul Akham",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5940329,
+          -6.1712768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1283827487",
+      "properties": {
+        "@id": "way/1283827487",
+        "amenity": "school",
+        "name": "Yayasan Anak Terang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6587878,
+          -6.1799669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1338586221",
+      "properties": {
+        "@id": "way/1338586221",
+        "amenity": "school",
+        "building": "school",
+        "denomination": "roman_catholic",
+        "name": "Saint John's School Greenlake City",
+        "operator": "Yayasan Pendidikan Katholik St.John",
+        "operator:type": "private",
+        "religion": "christian",
+        "website": "https://saintjohn.sch.id/",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7042409,
+          -6.1941662
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1376906078",
+      "properties": {
+        "@id": "way/1376906078",
+        "amenity": "school",
+        "name": "SMAN 6 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6456181,
+          -6.1614671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1385346598",
+      "properties": {
+        "@id": "way/1385346598",
+        "alt_name": "SDN Cikokol 1",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Cikokol 1",
+        "official_name": "Sekolah Dasar Negeri Cikokol 1",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6278703,
+          -6.2003555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1385346613",
+      "properties": {
+        "@id": "way/1385346613",
+        "amenity": "university",
+        "name": "Universitas Raharja",
+        "short_name": "UR",
+        "website": "https://raharja.ac.id",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6344715,
+          -6.1955368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1385346615",
+      "properties": {
+        "@id": "way/1385346615",
+        "amenity": "school",
+        "name": "Kompleks Pendidikan Yuppentek Cikokol",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6324101,
+          -6.1917489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1424347425",
+      "properties": {
+        "@id": "way/1424347425",
+        "amenity": "school",
+        "name": "Pondok Pesantren Mumtaz Ibadurrahman",
+        "religion": "muslim",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6850218,
+          -6.1938358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443852990",
+      "properties": {
+        "@id": "way/1443852990",
+        "amenity": "school",
+        "grades": "9-12",
+        "name": "SMK Negeri 1 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6299141,
+          -6.192778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443852999",
+      "properties": {
+        "@id": "way/1443852999",
+        "amenity": "school",
+        "name": "STMIK PGRI Tangerang, SMK PGRI 1 Tangerang, SMP PGRI 1 Tangerang",
+        "operator": "PGRI",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6291454,
+          -6.1927865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1443853005",
+      "properties": {
+        "@id": "way/1443853005",
+        "amenity": "college",
+        "name": "Sekolah Tinggi Ilmu Syariah Nahdlatul Ulama (STISNU) Nusantara Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6291111,
+          -6.1933395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444078566",
+      "properties": {
+        "@id": "way/1444078566",
+        "amenity": "school",
+        "name": "SMK Abdi Negara",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6285539,
+          -6.1932479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444078586",
+      "properties": {
+        "@id": "way/1444078586",
+        "amenity": "school",
+        "name": "MTs Negeri 1 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6310194,
+          -6.1928431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444078600",
+      "properties": {
+        "@id": "way/1444078600",
+        "amenity": "school",
+        "name": "SMP Negeri 7 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6318668,
+          -6.1926425
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444078618",
+      "properties": {
+        "@id": "way/1444078618",
+        "amenity": "school",
+        "name": "SMP - SMK - STKIP - PKBM Pancakarya",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6307613,
+          -6.1918189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444078648",
+      "properties": {
+        "@id": "way/1444078648",
+        "amenity": "school",
+        "name": "SMK Gema Wisata",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6288085,
+          -6.1938101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1445684272",
+      "properties": {
+        "@id": "way/1445684272",
+        "amenity": "school",
+        "education": "school",
+        "name": "SMP Negeri 27 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5923253,
+          -6.1712135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1460398569",
+      "properties": {
+        "@id": "way/1460398569",
+        "amenity": "school",
+        "grades": "7-9",
+        "name": "SMPN 32 Kota Tangerang",
+        "official_name": "Sekolah Menengah Pertama Negeri 32 Kota Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.697029,
+          -6.1850198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1527246275",
+      "properties": {
+        "@id": "way/1527246275",
+        "amenity": "school",
+        "name": "Pondok Pesantren Nurul Iman",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6692551,
+          -6.2071187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1551272200",
+      "properties": {
+        "@id": "way/1551272200",
+        "amenity": "school",
+        "education": "school",
+        "name": "SMPN 9 Tangerang",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6105735,
+          -6.2123532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1593453463",
+      "properties": {
+        "@id": "way/1593453463",
+        "amenity": "school",
+        "education": "school",
+        "name": "SD Negeri Tangerang 2",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6332268,
+          -6.1775677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1593453464",
+      "properties": {
+        "@id": "way/1593453464",
+        "amenity": "school",
+        "education": "school",
+        "name": "SD Negeri Tangerang 1",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6306433,
+          -6.1774198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1593453468",
+      "properties": {
+        "@id": "way/1593453468",
+        "amenity": "school",
+        "education": "school",
+        "name": "Yayasan Pendidikan Al Husna",
+        "@geometry": "center",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6338577,
+          -6.1774511
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2472143825",
+      "properties": {
+        "@id": "node/2472143825",
+        "addr:city": "Karawaci",
+        "addr:housenumber": "41",
+        "addr:street": "Imam Bonjol",
+        "amenity": "school",
+        "name": "Perguruan Tinggi Buddhi",
+        "religion": "(Main)_Buddhist,_any",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.627561,
+          -6.1864202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624743680",
+      "properties": {
+        "@id": "node/2624743680",
+        "addr:housenumber": "14",
+        "addr:street": "Jalan Proklamasi",
+        "amenity": "school",
+        "name": "SDN Cibodas, Cimone 1, 5",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6126368,
+          -6.1877959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624743689",
+      "properties": {
+        "@id": "node/2624743689",
+        "amenity": "school",
+        "name": "SDN Cimone 7",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.611659,
+          -6.1885558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624743732",
+      "properties": {
+        "@id": "node/2624743732",
+        "addr:housenumber": "14",
+        "addr:postcode": "15114",
+        "addr:street": "Jalan Untung Suropati",
+        "amenity": "school",
+        "email": "smapgri109tangerang@gmail.com",
+        "name": "SMA, SMK PGRI 109",
+        "phone": "+62215530574",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.617279,
+          -6.1940003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624743774",
+      "properties": {
+        "@id": "node/2624743774",
+        "amenity": "school",
+        "name": "SMP, SMA, SMK Nusa Putra",
+        "phone": "+62215513662",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6184825,
+          -6.1955781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624743775",
+      "properties": {
+        "@id": "node/2624743775",
+        "addr:housenumber": "231",
+        "addr:postcode": "15115",
+        "addr:street": "Jalan Imam Bonjol",
+        "amenity": "school",
+        "name": "SDN Karawaci 1, 20",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6231757,
+          -6.1957
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624744051",
+      "properties": {
+        "@id": "node/2624744051",
+        "amenity": "school",
+        "name": "SMA Yayasan Islamic Center Tangerang",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6127246,
+          -6.2055981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2624744098",
+      "properties": {
+        "@id": "node/2624744098",
+        "amenity": "school",
+        "name": "SMA Negeri 8 Kota Tangerang",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6048715,
+          -6.2113661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4248142844",
+      "properties": {
+        "@id": "node/4248142844",
+        "addr:city": "Banten",
+        "addr:postcode": "15151",
+        "addr:street": "Jl. Raden Fattah",
+        "amenity": "school",
+        "name": "SMK PGRI 11 Ciledug",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7052208,
+          -6.2277859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4956352243",
+      "properties": {
+        "@id": "node/4956352243",
+        "addr:city": "Kota Tangerang",
+        "addr:housenumber": "3",
+        "addr:street": "Siswa",
+        "amenity": "school",
+        "name": "SMP Negeri 2 Tangerang",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6362416,
+          -6.1720545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6150676302",
+      "properties": {
+        "@id": "node/6150676302",
+        "amenity": "kindergarten",
+        "name": "KB &TK Bonavita",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6320635,
+          -6.1741606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6150681411",
+      "properties": {
+        "@id": "node/6150681411",
+        "amenity": "school",
+        "name": "King’s English and Education Centre",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6320795,
+          -6.1756959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6150682986",
+      "properties": {
+        "@id": "node/6150682986",
+        "amenity": "school",
+        "name": "Sekolah Bonavita",
+        "name:en": "Sekolah Bonavita",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6328992,
+          -6.1736266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154549288",
+      "properties": {
+        "@id": "node/6154549288",
+        "alt_name": "SDN Tangerang 6",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Tangerang 6",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6346188,
+          -6.1724484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154549386",
+      "properties": {
+        "@id": "node/6154549386",
+        "amenity": "school",
+        "name": "SDN Tangerang 3",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6353385,
+          -6.1724579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154559186",
+      "properties": {
+        "@id": "node/6154559186",
+        "amenity": "kindergarten",
+        "name": "TK Trisula Perwari",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6352865,
+          -6.1718868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154639085",
+      "properties": {
+        "@id": "node/6154639085",
+        "amenity": "school",
+        "name": "SDN Pasar Baru 1",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6304437,
+          -6.1672492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154722192",
+      "properties": {
+        "@id": "node/6154722192",
+        "amenity": "school",
+        "name": "Strada: TK St Maria 2, SD St Aloysius, SMP St Maria 2",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6256555,
+          -6.1697405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6154723585",
+      "properties": {
+        "@id": "node/6154723585",
+        "amenity": "college",
+        "name": "Perguruan Tinggi Lepisi",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6272209,
+          -6.1684105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6155553388",
+      "properties": {
+        "@id": "node/6155553388",
+        "amenity": "school",
+        "name": "Perguruan Setia Bakti TK, SD, SMP, SMK, SMA",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6314029,
+          -6.1828121
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6264013285",
+      "properties": {
+        "@id": "node/6264013285",
+        "addr:housenumber": "77",
+        "addr:street": "Jalan Imam Bonjol",
+        "amenity": "college",
+        "name": "Akademi Kebidanan Karya Bunda Husada",
+        "phone": "+622155156894",
+        "website": "http://www.akbid-kbh.org",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6230567,
+          -6.1960899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6264075996",
+      "properties": {
+        "@id": "node/6264075996",
+        "amenity": "college",
+        "name": "STIE Ahmad Dahlan",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6183523,
+          -6.2188584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6264106088",
+      "properties": {
+        "@id": "node/6264106088",
+        "amenity": "college",
+        "name": "Pakarti Luhur",
+        "phone": "+622155725997",
+        "website": "https://www.pakartiluhur.ac.id/",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6191999,
+          -6.2119269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6264117088",
+      "properties": {
+        "@id": "node/6264117088",
+        "addr:housenumber": "88",
+        "addr:postcode": "15115",
+        "addr:street": "Jalan Imam Bonjol",
+        "amenity": "college",
+        "name": "STKIP Surya",
+        "phone": "+62215992888",
+        "website": "https://www.stkipsurya.ac.id/",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6187494,
+          -6.207359
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269490400",
+      "properties": {
+        "@id": "node/6269490400",
+        "amenity": "school",
+        "name": "SKh YKDW 01-02-03",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6205475,
+          -6.1951785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269495096",
+      "properties": {
+        "@id": "node/6269495096",
+        "amenity": "school",
+        "name": "SMP Dharma Siswa",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6209475,
+          -6.1952374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269577427",
+      "properties": {
+        "@id": "node/6269577427",
+        "amenity": "school",
+        "name": "SDN Taman Cibodas",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5979479,
+          -6.1823835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269599888",
+      "properties": {
+        "@id": "node/6269599888",
+        "amenity": "school",
+        "name": "SD Persada Ilmu",
+        "phone": "+62215525412",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6130767,
+          -6.1868528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269599889",
+      "properties": {
+        "@id": "node/6269599889",
+        "addr:housenumber": "55",
+        "addr:street": "Jalan Proklamasi",
+        "amenity": "school",
+        "name": "SMP, SMK Voctech 1, 2",
+        "phone": "+62215514282",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6129175,
+          -6.1863445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269599989",
+      "properties": {
+        "@id": "node/6269599989",
+        "addr:housenumber": "9",
+        "addr:street": "Jalan Gatot Subroto",
+        "amenity": "college",
+        "name": "STMIK MASA DEPAN",
+        "name:en": "STMIK Masa Depan",
+        "phone": "+62215517907",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6124129,
+          -6.1850939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269600086",
+      "properties": {
+        "@id": "node/6269600086",
+        "amenity": "college",
+        "name": "Bina Sarana Informatika",
+        "website": "https://www.bsi.ac.id/",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6102545,
+          -6.1861255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6269600087",
+      "properties": {
+        "@id": "node/6269600087",
+        "amenity": "college",
+        "name": "Politeknik LP3I Cimone",
+        "phone": "+62215524175",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6102379,
+          -6.1854559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6648798765",
+      "properties": {
+        "@id": "node/6648798765",
+        "addr:city": "Tangerang",
+        "addr:postcode": "15157",
+        "addr:street": "Jalan Barata Raya",
+        "alt_name": "SDN 07 Karang Tengah",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri 07 Karang Tengah",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7061032,
+          -6.2137479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6648896530",
+      "properties": {
+        "@id": "node/6648896530",
+        "addr:city": "Karang Tengah",
+        "addr:street": "Jalan Barata Raya",
+        "amenity": "school",
+        "name": "Sekolah Sang Timur",
+        "religion": "christian",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.707414,
+          -6.212234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6728327593",
+      "properties": {
+        "@id": "node/6728327593",
+        "amenity": "school",
+        "name": "STIE Lepisi",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6272234,
+          -6.1684846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6728542427",
+      "properties": {
+        "@id": "node/6728542427",
+        "amenity": "school",
+        "name": "STRADA THOMAS",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6257403,
+          -6.1696316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6728911621",
+      "properties": {
+        "@id": "node/6728911621",
+        "amenity": "university",
+        "name": "AKBID KARYA BUNDA HUSADA",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6230419,
+          -6.1961206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6728928568",
+      "properties": {
+        "@id": "node/6728928568",
+        "amenity": "university",
+        "name": "BSI",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6102768,
+          -6.1861753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6732119606",
+      "properties": {
+        "@id": "node/6732119606",
+        "amenity": "university",
+        "name": "AKBID KARYA HUSADA",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6229588,
+          -6.1961247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6936087885",
+      "properties": {
+        "@id": "node/6936087885",
+        "amenity": "school",
+        "name": "Darul Ulun Islamic Boarding School",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6332992,
+          -6.1299418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7689057085",
+      "properties": {
+        "@id": "node/7689057085",
+        "addr:housenumber": "29",
+        "addr:postcode": "15114",
+        "addr:street": "Jalan Merdeka",
+        "amenity": "school",
+        "name": "Ponpes Ar-Ruhama",
+        "opening_hours": "Mo-Su 04:05-00:00",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6193854,
+          -6.1853715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9695764261",
+      "properties": {
+        "@id": "node/9695764261",
+        "amenity": "school",
+        "name": "Strada SMK Daan Mogot",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6198993,
+          -6.1806856
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9696286135",
+      "properties": {
+        "@id": "node/9696286135",
+        "amenity": "school",
+        "name": "Pondok Pesantren Tahfizh Daarul Quran Tangerang",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.691352,
+          -6.1832018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9731788223",
+      "properties": {
+        "@id": "node/9731788223",
+        "amenity": "school",
+        "name": "SMK Kesehatan Banten",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.658202,
+          -6.1843193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9748393985",
+      "properties": {
+        "@id": "node/9748393985",
+        "amenity": "school",
+        "education": "school",
+        "name": "TK, SD, SMP, SMA, SMK Budi Mulya Ciledug",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7137951,
+          -6.2272332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9824289716",
+      "properties": {
+        "@id": "node/9824289716",
+        "alt_name": "SDN Sudimara 3",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SD Negeri Sudimara 3",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7046998,
+          -6.2277759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10664716131",
+      "properties": {
+        "@id": "node/10664716131",
+        "addr:housenumber": "62",
+        "addr:street": "Jalan Dokter Cipto Mangunkusumo",
+        "amenity": "school",
+        "name": "SMA An-Nurmaniyah",
+        "phone": "+62 21 7345 7728",
+        "website": "http://smasannurmaniyah.mysch.id",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7158283,
+          -6.2429254
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13185374649",
+      "properties": {
+        "@id": "node/13185374649",
+        "addr:city": "tangerang",
+        "addr:district": "cimone",
+        "addr:housenumber": "338",
+        "addr:postcode": "15114",
+        "addr:province": "banten",
+        "addr:street": "Jalan Merdeka",
+        "amenity": "college",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Pesantren Modern Tahfidz Ar-Rahmah",
+        "operator": "Arrahmah",
+        "operator:type": "public",
+        "website": "https://www.arrahmahcendekia.id/",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6171772,
+          -6.184544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13293899237",
+      "properties": {
+        "@id": "node/13293899237",
+        "amenity": "university",
+        "education": "university",
+        "name": "Sekolah Tinggi Meteorologi Klimatologi dan Geofisika (STMKG)",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.645759,
+          -6.1719399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13459688401",
+      "properties": {
+        "@id": "node/13459688401",
+        "amenity": "school",
+        "name": "SD Bonavita",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6332687,
+          -6.1734779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13990141901",
+      "properties": {
+        "@id": "node/13990141901",
+        "addr:city": "Tangerang",
+        "addr:housenumber": "1",
+        "addr:province": "Banten",
+        "addr:street": "Jalan Pepabri Raya",
+        "amenity": "school",
+        "isced:level": "1",
+        "name": "SDN Kunciran 6",
+        "official_name": "UPTD Sekolah Dasar Negeri Kunciran 6",
+        "operator:type": "public",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.674631,
+          -6.230376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14152661443",
+      "properties": {
+        "@id": "node/14152661443",
+        "addr:city": "Kota Tangerang",
+        "addr:province": "Banten",
+        "amenity": "school",
+        "grades": "7-9",
+        "isced:level": "2",
+        "name": "SMPN 28 Kota Tangerang",
+        "official_name": "UPTD SMP Negeri 28 Kota Tangerang",
+        "operator:type": "public",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7039202,
+          -6.2383723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14253743010",
+      "properties": {
+        "@id": "node/14253743010",
+        "amenity": "school",
+        "name": "SDN Tangerang 4",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6302234,
+          -6.1748199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14488915195",
+      "properties": {
+        "@id": "node/14488915195",
+        "addr:city": "Kota Tangerang",
+        "addr:housenumber": "16",
+        "addr:postcode": "15143",
+        "addr:province": "Banten",
+        "addr:street": "Jalan Jalur Sutera Barat",
+        "addr:unit": "LG-12B",
+        "amenity": "kindergarten",
+        "contact:instagram": "https://www.instagram.com/casadei.id/",
+        "description": "Montessori preschool inside Mall @ Alam Sutera (LG floor, near the Atrium lift lobby): Nursery 18 months-3 years, Kindergarten 3-6 years.",
+        "email": "info@casadei.id",
+        "level:ref": "LG",
+        "name": "Casa Dei Montessori",
+        "opening_hours": "Mo-Fr 07:00-16:00; Sa,Su 12:00-17:00; PH off",
+        "phone": "+62 817-9088-891",
+        "preschool": "yes",
+        "start_date": "2025-06",
+        "website": "https://www.casadei.id",
+        "kategori": "Pendidikan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.653514,
+          -6.2222523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "SMA Negeri 7 Tangerang",
+        "amenity": "school",
+        "kategori": "Pendidikan",
+        "addr:city": "Kota Tangerang",
+        "source": "added_manual_verify_coord"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6316,
+          -6.1912
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANGSIT</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Leaflet Fullscreen CSS -->
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #0f172a; color: #ffffff; overflow-x: hidden; transition: background 0.3s ease, color 0.3s ease; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.58) 0%, rgba(15, 23, 42, 0.48) 50%, rgba(15, 23, 42, 0.88) 100%),
+        url('https://i.pinimg.com/1200x/63/a6/99/63a69959fd3ae83f0816b4f276b0fe9f.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 6% 42px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .brand { font-weight: 800; font-size: 1.45rem; letter-spacing: 0.5px; color: #ffffff; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: #f8fafc; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+    .nav-links a:hover { color: #ffffff; text-decoration: underline; }
+
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+    .theme-toggle:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 940px;
+      margin: auto;
+      padding: 50px 0 36px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff; padding: 6px 16px; border-radius: 99px;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 3.1rem; line-height: 1.15; font-weight: 800;
+      margin-bottom: 18px; color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    .hero p {
+      font-size: 1.02rem; line-height: 1.75; color: #f1f5f9;
+      max-width: 780px; margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .btn-primary-custom {
+      background: rgba(255, 255, 255, 0.94); color: #0f172a; padding: 13px 28px; border-radius: 99px;
+      text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-primary-custom:hover { background: #ffffff; color: #0f172a; transform: translateY(-2px); }
+    .btn-secondary-custom {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff; padding: 13px 26px; border-radius: 99px; text-decoration: none;
+      font-weight: 600; font-size: 0.95rem; backdrop-filter: blur(10px); transition: 0.2s;
+    }
+    .btn-secondary-custom:hover { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+    .horizontal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+      max-width: 860px;
+    }
+    .glass-stat {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    .glass-stat h3 { font-size: 1.25rem; color: #ffffff; margin-bottom: 4px; font-weight: 700; }
+    .glass-stat p { font-size: 0.78rem; color: #f1f5f9; margin: 0; line-height: 1.4; text-shadow: none; }
+
+    /* Tentang Section */
+    .section-about {
+      position: relative;
+      padding: 84px 6%;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(148, 163, 184, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+    .section-about::before {
+      content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06); top: -120px; right: -100px; pointer-events: none;
+    }
+    .section-about > div { position: relative; z-index: 1; }
+    .section-about h2 { font-size: 2rem; margin-bottom: 18px; color: #ffffff; font-weight: 800; }
+    .section-about p { color: #cbd5e1; line-height: 1.8; margin-bottom: 14px; font-size: 0.96rem; text-align: justify; }
+    .bus-showcase {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .bus-showcase img { width: 100%; height: 360px; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .bus-showcase:hover img { transform: scale(1.03); }
+
+    /* Peta Section */
+    .map-section { padding: 64px 4% 40px; background: #0f172a; transition: background 0.3s ease; }
+    .section-header { text-align: center; margin-bottom: 24px; }
+    .section-header h2 { font-size: 1.95rem; color: #ffffff; margin-bottom: 8px; font-weight: 800; }
+    .section-header p { color: #e2e8f0; font-size: 0.92rem; }
+
+    #map {
+      width: 100%;
+      height: 76vh;
+      min-height: 540px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #1e293b;
+      z-index: 1;
+    }
+
+    /* Legenda & Control Layer */
+    .legend {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      line-height: 1.6;
+      max-height: 175px;
+      max-width: 200px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    }
+    .legend::-webkit-scrollbar { width: 5px; }
+    .legend::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+    .legend h4 {
+      margin-bottom: 6px; font-size: 0.78rem; color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 4px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .legend-box { width: 13px; height: 13px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid #fff; flex-shrink: 0; }
+    .legend-line { width: 16px; height: 4px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+
+    .leaflet-control-layers {
+      background: rgba(15, 23, 42, 0.55) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      border-radius: 12px !important;
+      color: #f8fafc !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+      padding: 8px 12px !important;
+    }
+    .leaflet-control-layers-expanded { font-size: 0.78rem; line-height: 1.7; }
+    .leaflet-control-layers-separator { border-top: 1px solid rgba(255, 255, 255, 0.2) !important; margin: 6px 0 !important; }
+    .leaflet-control-layers label { display: flex; align-items: center; gap: 6px; margin: 2px 0; color: #f8fafc; cursor: pointer; }
+
+    .custom-fasum { background: transparent !important; border: none !important; }
+    .fasum-icon {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; line-height: 1;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+      transition: transform 0.15s ease;
+    }
+    .fasum-icon:hover { transform: scale(1.25); }
+
+    /* Statistik & Informasi Section */
+    .stats-section {
+      padding: 50px 6% 76px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 25%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.16) 0%, transparent 50%),
+        linear-gradient(135deg, #0b1120 0%, #111c33 50%, #090e1a 100%);
+      color: #ffffff;
+      transition: background 0.3s ease;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 18px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; color: #ffffff; }
+    .kpi-lbl { font-size: 0.78rem; color: #ffffff; margin-top: 4px; line-height: 1.35; opacity: 0.92; }
+    .kpi-sub { font-size: 0.7rem; color: rgba(255, 255, 255, 0.65); margin-top: 2px; }
+    .kpi-non-aktif { color: #f87171 !important; }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+    .panel h3 {
+      font-size: 0.9rem; color: #ffffff; margin-bottom: 14px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 8px;
+      font-weight: 700;
+    }
+    label.form-label { font-size: 0.8rem; color: #ffffff; margin-top: 8px; margin-bottom: 4px; opacity: 0.9; }
+
+    .form-select, .form-control {
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      font-size: 0.86rem;
+    }
+    .form-select:focus, .form-control:focus {
+      box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25) !important;
+      border-color: #38bdf8 !important;
+    }
+    .form-control::placeholder { color: rgba(255, 255, 255, 0.45) !important; }
+
+    .search-results {
+      margin-top: 8px; max-height: 140px; overflow-y: auto;
+      border-radius: 8px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .search-item {
+      padding: 8px 12px; font-size: 0.8rem; color: #ffffff; cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .info-list { font-size: 0.86rem; color: rgba(255, 255, 255, 0.88); line-height: 1.95; }
+    .info-list strong { color: #ffffff; font-weight: 700; }
+
+    .koridor-table {
+      --bs-table-bg: transparent;
+      --bs-table-color: #ffffff;
+      --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+      --bs-table-hover-color: #ffffff;
+      font-size: 0.84rem;
+      margin-bottom: 0;
+    }
+    .koridor-table th {
+      color: #ffffff; opacity: 0.85; border-bottom-color: rgba(255, 255, 255, 0.18);
+      font-weight: 600; font-size: 0.78rem; text-transform: uppercase;
+    }
+    .koridor-table td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+    .koridor-table tbody tr { cursor: pointer; }
+    .color-pill { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+
+    .method-note {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #ffffff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.75;
+    }
+    .method-note strong { color: #ffffff; }
+
+    .badge-status { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
+    .badge-aktif { background: #166534; color: #bbf7d0; }
+    .badge-non { background: #991b1b; color: #fecaca; }
+    .popup-box { font-size: 0.8rem; line-height: 1.5; color: #0f172a; min-width: 210px; }
+    .popup-box h4 { font-size: 0.92rem; margin-bottom: 4px; color: #0f172a; }
+    .popup-hr { border: none; border-top: 1px solid #e2e8f0; margin: 6px 0; }
+
+    footer {
+      text-align: center; padding: 24px; background: #070b14;
+      color: rgba(255, 255, 255, 0.6); font-size: 0.82rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Light Mode */
+    body.light-mode { background: #f8fafc; color: #0f172a; }
+    body.light-mode .hero {
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0.42) 55%, rgba(15, 23, 42, 0.72) 100%),
+        url('https://i.pinimg.com/1200x/63/a6/99/63a69959fd3ae83f0816b4f276b0fe9f.jpg') center/cover no-repeat;
+    }
+    body.light-mode .btn-primary-custom { background: #0284c7; color: #ffffff; }
+    body.light-mode .btn-primary-custom:hover { background: #0369a1; color: #ffffff; }
+    body.light-mode .theme-toggle { background: rgba(255, 255, 255, 0.92); color: #0f172a; border-color: rgba(15, 23, 42, 0.12); }
+
+    body.light-mode .section-about {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #f8fafc 0%, #e0f2fe 55%, #f8fafc 100%);
+    }
+    body.light-mode .section-about::before { border-color: rgba(2, 132, 199, 0.12); }
+    body.light-mode .section-about h2 { color: #0f172a; }
+    body.light-mode .section-about p { color: #334155; }
+    body.light-mode .bus-showcase { border-color: rgba(15, 23, 42, 0.08); box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14); }
+
+    body.light-mode .map-section { background: #f1f5f9; }
+    body.light-mode .section-header h2 { color: #0f172a; }
+    body.light-mode .section-header p { color: #475569; }
+    body.light-mode #map { border-color: #cbd5e1; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); }
+    body.light-mode .legend { background: rgba(255, 255, 255, 0.88); border-color: #cbd5e1; color: #0f172a; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+    body.light-mode .legend h4 { color: #0f172a; border-bottom-color: #e2e8f0; }
+    body.light-mode .leaflet-control-layers { background: rgba(255, 255, 255, 0.90) !important; border-color: #cbd5e1 !important; color: #0f172a !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important; }
+    body.light-mode .leaflet-control-layers label { color: #0f172a; }
+    body.light-mode .leaflet-control-layers-separator { border-top-color: #e2e8f0 !important; }
+
+    body.light-mode .stats-section {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(99, 102, 241, 0.10) 0%, transparent 45%),
+        linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f1f5f9 100%);
+      color: #0f172a;
+    }
+    body.light-mode .kpi-card, body.light-mode .panel { background: rgba(255, 255, 255, 0.85); border-color: #e2e8f0; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06); }
+    body.light-mode .kpi-card:hover { background: #ffffff; border-color: #bae6fd; }
+    body.light-mode .kpi-val { color: #0f172a; }
+    body.light-mode .kpi-lbl { color: #334155; }
+    body.light-mode .kpi-sub { color: #64748b; }
+    body.light-mode .kpi-non-aktif { color: #dc2626 !important; }
+    body.light-mode .panel h3 { color: #0f172a; border-bottom-color: #e2e8f0; }
+    body.light-mode label.form-label { color: #334155; }
+    body.light-mode .form-select, body.light-mode .form-control { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    body.light-mode .form-control::placeholder { color: #94a3b8 !important; }
+    body.light-mode .search-results { background: #ffffff; border-color: #cbd5e1; }
+    body.light-mode .search-item { color: #0f172a; border-bottom-color: #f1f5f9; }
+    body.light-mode .search-item:hover { background: #e0f2fe; }
+    body.light-mode .info-list { color: #334155; }
+    body.light-mode .info-list strong { color: #0f172a; }
+    body.light-mode .koridor-table { --bs-table-color: #0f172a; --bs-table-hover-bg: #e0f2fe; --bs-table-hover-color: #0f172a; }
+    body.light-mode .koridor-table th { color: #475569; border-bottom-color: #cbd5e1; }
+    body.light-mode .koridor-table td { border-bottom-color: #e2e8f0; }
+    body.light-mode .method-note { background: #f0f9ff; border-color: #bae6fd; border-left-color: #0284c7; color: #334155; }
+    body.light-mode .method-note strong { color: #0f172a; }
+    body.light-mode footer { background: #e2e8f0; color: #475569; border-top-color: #cbd5e1; }
+
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2.2rem; }
+      .horizontal-stats { grid-template-columns: 1fr; }
+      .section-about { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <nav>
+      <div class="brand">TANGSIT</div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#peta">Peta WebGIS</a></li>
+          <li><a href="#statistik">Statistik &amp; Tiket</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" type="button">☀️ Day Mode</button>
+      </div>
+    </nav>
+
+    <div class="hero-center">
+      <div class="hero-badge">🚍 Trans Tangerang Ayo (BRT)</div>
+      <h1>Mengenal Tangerang Transit untuk Kota yang Lebih Bersih</h1>
+      <p>
+        <strong>TANGSIT</strong> adalah portal WebGIS dan pusat informasi bus umum Kota Tangerang yang memetakan sebaran halte, koridor aktif, serta keterjangkauan fasilitas publik secara interaktif. Hadir untuk memudahkan masyarakat beralih ke transportasi massal, mengurangi kemacetan, dan menekan polusi udara di kawasan perkotaan.
+      </p>
+      <div class="btn-group">
+        <a href="#peta" class="btn-primary-custom">Buka Peta Interaktif</a>
+        <a href="#tentang" class="btn-secondary-custom">Pelajari Lebih Lanjut</a>
+      </div>
+
+      <div class="horizontal-stats">
+        <div class="glass-stat">
+          <h3>109 Titik Halte</h3>
+          <p>102 aktif &amp; 7 non-aktif</p>
+        </div>
+        <div class="glass-stat">
+          <h3>13 Kecamatan</h3>
+          <p>Pemetaan kepadatan &amp; gap</p>
+        </div>
+        <div class="glass-stat">
+          <h3>Rp2.000</h3>
+          <p>Bayar QRIS, tap kartu &amp; cash</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tentang TANGSIT -->
+  <section id="tentang" class="section-about">
+    <div>
+      <h2>Apa itu Tangerang Transit?</h2>
+      <p>
+        Trans Tangerang Ayo (Tayo) merupakan salah satu layanan transportasi umum di Kota Tangerang yang membantu masyarakat menjangkau berbagai lokasi untuk mendukung aktivitas sehari-hari. Layanan ini menghubungkan kawasan permukiman dengan berbagai fasilitas penting, seperti perkantoran, sekolah, stasiun, pusat kegiatan masyarakat, hingga fasilitas kesehatan.
+      </p>
+      <p>
+        Melalui platform TANGSIT (Tangerang Transit), pengguna dapat mengenal lebih jauh jaringan layanan bus di Kota Tangerang melalui informasi persebaran halte, status operasional halte aktif maupun nonaktif, serta informasi tarif perjalanan. Platform ini juga menyajikan gambaran pemerataan akses transportasi umum untuk membantu mengidentifikasi wilayah yang masih memiliki keterbatasan layanan bus (<em>service gap</em>), khususnya di kecamatan seperti Larangan, Ciledug, dan Batuceper.
+      </p>
+      <p>
+        TANGSIT hadir sebagai media informasi geospasial yang membantu masyarakat memahami jangkauan transportasi umum sekaligus memberikan gambaran mengenai wilayah yang membutuhkan peningkatan aksesibilitas layanan bus di Kota Tangerang.
+      </p>
+    </div>
+    <div class="bus-showcase">
+      <img src="https://asset.kompas.com/crops/R0t4_74u-5jV6Y2h3Q4x8y5Z7cM=/0x0:1200x800/1200x800/data/photo/2023/08/14/64d9f1f5c3e1b.jpg"
+           onerror="this.src='https://tse2.mm.bing.net/th/id/OIP.CLJDBnzEP8zUwwDnqtkJGAHaE8?r=0&pid=Api&h=220&P=0'"
+           alt="Bus Tayo Kota Tangerang HD" />
+    </div>
+  </section>
+
+  <!-- Peta WebGIS -->
+  <section id="peta" class="map-section">
+    <div class="section-header">
+      <h2>Peta Interaktif TANGSIT</h2>
+      <p>Gunakan <strong>Control Layer</strong> di pojok kanan atas peta untuk memilih basemap, menyalakan/mematikan kecamatan, koridor, halte, fasilitas umum, layer GeoServer (WMS), serta buffer jangkauan 400m &amp; 800m.</p>
+    </div>
+    <div id="map"></div>
+  </section>
+
+  <!-- Statistik & Informasi -->
+  <section id="statistik" class="stats-section">
+    <div class="section-header">
+      <h2>Statistik &amp; Informasi Layanan</h2>
+      <p>Ringkasan analisis spasial keterjangkauan halte, filter interaktif, tabel koridor, tabel data kecamatan, serta informasi tarif &amp; jam operasional.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-total">-</div>
+        <div class="kpi-lbl">Total Titik Halte</div>
+        <div class="kpi-sub">Sesuai filter aktif</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-aktif">-</div>
+        <div class="kpi-lbl">Halte Aktif</div>
+        <div class="kpi-sub">Beroperasi normal</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val kpi-non-aktif" id="kpi-non">-</div>
+        <div class="kpi-lbl">Halte Non-Aktif</div>
+        <div class="kpi-sub">Tidak melayani naik/turun</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-fasum">-</div>
+        <div class="kpi-lbl">Fasilitas Umum Terpetakan</div>
+        <div class="kpi-sub">Sekolah, RS &amp; Mall</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-buf400">-</div>
+        <div class="kpi-lbl">Fasum &le; 400m dari Halte</div>
+        <div class="kpi-sub">~5 menit jalan kaki</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-buf800">-</div>
+        <div class="kpi-lbl">Fasum &le; 800m dari Halte</div>
+        <div class="kpi-sub">~10 menit jalan kaki</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-blank">-</div>
+        <div class="kpi-lbl">Kecamatan Blank Spot</div>
+        <div class="kpi-sub" id="kpi-blank-names">0 halte</div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-lg-4">
+        <div class="panel h-100">
+          <h3>Filter &amp; Pencarian Halte</h3>
+          <label for="filter-koridor" class="form-label">Filter Koridor</label>
+          <select id="filter-koridor" class="form-select">
+            <option value="all">Semua Koridor</option>
+            <option value="Koridor 1">Koridor 1 (Jatiuwung – Poris Plawad)</option>
+            <option value="Koridor 2">Koridor 2 (Poris Plawad – Cibodas)</option>
+            <option value="Koridor 3">Koridor 3 (Tangcity – CBD Ciledug)</option>
+            <option value="Koridor 4">Koridor 4 (M1 Bandara – Cadas)</option>
+          </select>
+
+          <label for="filter-status" class="form-label">Status Halte</label>
+          <select id="filter-status" class="form-select">
+            <option value="all">Semua Status</option>
+            <option value="aktif">Aktif</option>
+            <option value="tidak_aktif">Tidak Aktif</option>
+          </select>
+
+          <label for="search-halte" class="form-label">Cari Nama Halte</label>
+          <input type="text" id="search-halte" class="form-control" placeholder="Ketik misal: Poris, Tangcity, Cibodas..." />
+          <div id="search-results" class="search-results" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="panel h-100">
+          <h3>Informasi Tarif &amp; Jam Operasional</h3>
+          <div class="info-list">
+            <div><strong>Tarif Umum:</strong> Rp2.000 / perjalanan (semua koridor)</div>
+            <div><strong>Metode Bayar:</strong> QRIS, Tap Kartu (E-Money/Flazz/Brizzi), &amp; Cash</div>
+            <div><strong>Jam Operasional:</strong> 06.00 – 18.00 WIB (setiap hari)</div>
+            <div><strong>Estimasi Headway:</strong> &plusmn; 15–20 menit</div>
+            <div><strong>Armada:</strong> BRT Trans Tangerang Ayo (AC)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="panel h-100">
+          <h3>Status Operasional Halte</h3>
+          <canvas id="jenisChart" height="195"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-lg-6">
+        <div class="panel h-100">
+          <h3>Jumlah Halte per Koridor</h3>
+          <canvas id="koridorChart" height="210"></canvas>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="panel h-100">
+          <h3>Jumlah Halte per Kecamatan (Urutan &amp; Service Gap)</h3>
+          <canvas id="kecHalteChart" height="250"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mb-4">
+      <h3>Rasio Halte per 10.000 Jiwa per Kecamatan</h3>
+      <canvas id="rasioChart" height="110"></canvas>
+    </div>
+
+    <div class="panel mb-4">
+      <h3>Daftar Koridor, Tarif &amp; Jam Operasional <span style="font-weight:400; opacity:0.65; font-size:0.74rem; text-transform:none;">(klik baris untuk memfilter peta)</span></h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle koridor-table">
+          <thead>
+            <tr>
+              <th>Koridor</th>
+              <th>Rute Utama</th>
+              <th>Tarif</th>
+              <th>Jam Operasional</th>
+              <th>Aktif</th>
+              <th>Non-Aktif</th>
+              <th>Total Halte</th>
+            </tr>
+          </thead>
+          <tbody id="koridor-table-body">
+            <tr data-koridor="Koridor 1">
+              <td><span class="color-pill" style="background:#1e3a8a;"></span><strong>Koridor 1</strong></td>
+              <td>Jatiuwung – Poris Plawad</td>
+              <td>Rp2.000</td>
+              <td>06.00 – 18.00 WIB</td>
+              <td id="tbl-k1-aktif">-</td>
+              <td id="tbl-k1-non" style="color:#ef4444;">-</td>
+              <td id="tbl-k1">-</td>
+            </tr>
+            <tr data-koridor="Koridor 2">
+              <td><span class="color-pill" style="background:#ef4444;"></span><strong>Koridor 2</strong></td>
+              <td>Poris Plawad – Cibodas</td>
+              <td>Rp2.000</td>
+              <td>06.00 – 18.00 WIB</td>
+              <td id="tbl-k2-aktif">-</td>
+              <td id="tbl-k2-non" style="color:#ef4444;">-</td>
+              <td id="tbl-k2">-</td>
+            </tr>
+            <tr data-koridor="Koridor 3">
+              <td><span class="color-pill" style="background:#a855f7;"></span><strong>Koridor 3</strong></td>
+              <td>Tangcity – CBD Ciledug</td>
+              <td>Rp2.000</td>
+              <td>06.00 – 18.00 WIB</td>
+              <td id="tbl-k3-aktif">-</td>
+              <td id="tbl-k3-non" style="color:#ef4444;">-</td>
+              <td id="tbl-k3">-</td>
+            </tr>
+            <tr data-koridor="Koridor 4">
+              <td><span class="color-pill" style="background:#facc15;"></span><strong>Koridor 4</strong></td>
+              <td>M1 Bandara – Cadas</td>
+              <td>Rp2.000</td>
+              <td>06.00 – 18.00 WIB</td>
+              <td id="tbl-k4-aktif">-</td>
+              <td id="tbl-k4-non" style="color:#ef4444;">-</td>
+              <td id="tbl-k4">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel mb-4">
+      <h3>Tabel Data Kecamatan Kota Tangerang <span id="db-source-badge" class="badge bg-info text-dark ms-2" style="font-size:0.68rem;">Memuat...</span></h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle koridor-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kecamatan</th>
+              <th>Luas (km²)</th>
+              <th>Penduduk (2023)</th>
+              <th>Kepadatan (jiwa/km²)</th>
+            </tr>
+          </thead>
+          <tbody id="kecamatan-db-table-body">
+            <tr><td colspan="5" class="text-center opacity-75">Memuat data kecamatan...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="method-note">
+      <strong>Catatan Sumber Data &amp; Metodologi Analisis:</strong><br/>
+      &bull; <strong>Buffer Jangkauan 400m &amp; 800m:</strong> Mengacu pada standar keterjangkauan jalan kaki perkotaan (<em>walkability</em>). Radius <strong>400 meter</strong> setara &plusmn; 5 menit berjalan kaki (area layanan primer), sedangkan radius <strong>800 meter</strong> setara &plusmn; 10 menit berjalan kaki (area layanan sekunder). Perhitungan persentase fasilitas umum di atas menggunakan jarak garis lurus (<em>Euclidean distance</em>) dari setiap titik fasilitas umum menuju halte aktif terdekat.<br/>
+      &bull; <strong>Rasio Halte / 10.000 Jiwa:</strong> Dihitung dari jumlah halte di tiap kecamatan dibagi jumlah penduduk kecamatan per 10.000 jiwa untuk melihat pemerataan layanan secara proporsional.<br/>
+      &bull; <strong>Sumber Data:</strong> Jaringan halte &amp; koridor (Dinas Perhubungan Kota Tangerang), sebaran fasilitas umum (OpenStreetMap), serta batas administrasi &amp; data kependudukan (BPS Kota Tangerang).
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 TANGSIT — Sistem Informasi Geografis Transit Kota Tangerang
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js"></script>
+  <script>
+    // Inisialisasi peta & fullscreen
+    const map = L.map('map', {
+      center: [-6.178, 106.63],
+      zoom: 12,
+      fullscreenControl: true
+    });
+    setTimeout(() => map.invalidateSize(), 300);
+
+    map.createPane('kecamatanPane');
+    map.getPane('kecamatanPane').style.zIndex = 250;
+
+    // Basemaps
+    const basemapSatelit = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    }).addTo(map);
+    const basemapOSM = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    });
+    const basemapKosong = L.layerGroup();
+
+    // Layer groups
+    const kecamatanLayer = L.layerGroup().addTo(map);
+    const koridor1Layer = L.layerGroup().addTo(map);
+    const koridor2Layer = L.layerGroup().addTo(map);
+    const koridor3Layer = L.layerGroup().addTo(map);
+    const koridor4Layer = L.layerGroup().addTo(map);
+    const buffer800Layer = L.layerGroup();
+    const buffer400Layer = L.layerGroup();
+    const halteAktifLayer = L.layerGroup().addTo(map);
+    const halteNonLayer = L.layerGroup().addTo(map);
+    const sekolahLayer = L.layerGroup();
+    const kesehatLayer = L.layerGroup();
+    const mallLayer = L.layerGroup();
+
+    // GeoServer WMS
+    const wmsGeoServer = L.tileLayer.wms('http://localhost:8080/geoserver/tangsit/wms', {
+      layers: 'tangsit:kec_tgr',
+      format: 'image/png',
+      transparent: true,
+      opacity: 0.75,
+      attribution: 'GeoServer WMS Lokal'
+    });
+
+    // Control layer
+    L.control.layers(
+      {
+        "Satelit (Esri)": basemapSatelit,
+        "OpenStreetMap": basemapOSM,
+        "Tanpa Basemap (Polos)": basemapKosong
+      },
+      {
+        "Koridor 1": koridor1Layer,
+        "Koridor 2": koridor2Layer,
+        "Koridor 3": koridor3Layer,
+        "Koridor 4": koridor4Layer,
+        "Halte Aktif": halteAktifLayer,
+        "Halte Non-Aktif": halteNonLayer,
+        "Sekolah / Kampus": sekolahLayer,
+        "Puskesmas / RS": kesehatLayer,
+        "Mall / Pusat Belanja": mallLayer,
+        "Buffer Jangkauan 400m": buffer400Layer,
+        "Buffer Jangkauan 800m": buffer800Layer,
+        "Batas Kecamatan": kecamatanLayer,
+        "Batas Kecamatan (GeoServer WMS)": wmsGeoServer
+      },
+      { collapsed: false }
+    ).addTo(map);
+
+    map.on('baselayerchange', e => {
+      document.getElementById('map').style.background = e.name === 'Tanpa Basemap (Polos)' ? '#ffffff' : '#1e293b';
+    });
+
+    // Legenda peta
+    const legend = L.control({ position: 'bottomleft' });
+    legend.onAdd = () => {
+      const div = L.DomUtil.create('div', 'legend');
+      L.DomEvent.disableScrollPropagation(div);
+      div.innerHTML = `
+        <h4>Legenda Peta</h4>
+        <div class="legend-item"><span class="legend-dot" style="background:#22c55e;"></span> Halte Aktif</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Halte Non-Aktif</div>
+        <div class="legend-item"><span class="legend-box" style="background:rgba(250,204,21,0.45); border:1px solid #facc15;"></span> Buffer 400m (~5 mnt jalan)</div>
+        <div class="legend-item"><span class="legend-box" style="background:rgba(30,58,138,0.55); border:1px solid #1e3a8a;"></span> Buffer 800m (~10 mnt jalan)</div>
+        <hr style="border:none; border-top:1px solid rgba(148,163,184,0.3); margin:6px 0;">
+        <div style="font-weight:600; margin-bottom:2px;">Fasilitas Umum:</div>
+        <div class="legend-item"><span>🏫</span> Sekolah / Kampus</div>
+        <div class="legend-item"><span>🏥</span> Puskesmas / RS</div>
+        <div class="legend-item"><span>🛍️</span> Mall / Pusat Belanja</div>
+        <hr style="border:none; border-top:1px solid rgba(148,163,184,0.3); margin:6px 0;">
+        <div style="font-weight:600; margin-bottom:2px;">Rute Bus Tayo:</div>
+        <div class="legend-item"><span class="legend-line" style="background:#1e3a8a;"></span> Koridor 1</div>
+        <div class="legend-item"><span class="legend-line" style="background:#ef4444;"></span> Koridor 2</div>
+        <div class="legend-item"><span class="legend-line" style="background:#a855f7;"></span> Koridor 3</div>
+        <div class="legend-item"><span class="legend-line" style="background:#facc15;"></span> Koridor 4</div>
+        <hr style="border:none; border-top:1px solid rgba(148,163,184,0.3); margin:6px 0;">
+        <div style="font-weight:600; margin-bottom:2px;">Rasio Halte / 10rb Jiwa:</div>
+        <div class="legend-item"><span class="legend-box" style="background:#dc3545; opacity:0.85;"></span> 0 (Belum ada halte)</div>
+        <div class="legend-item"><span class="legend-box" style="background:#fd7e14; opacity:0.85;"></span> Rendah (&lt; 0.5)</div>
+        <div class="legend-item"><span class="legend-box" style="background:#0dcaf0; opacity:0.85;"></span> Cukup / Tinggi (&ge; 0.5)</div>
+      `;
+      return div;
+    };
+    legend.addTo(map);
+
+    // State global
+    let allHalteData = [];
+    let allHalteMarkers = [];
+    let allRuteData = [];
+    let allFasumCoords = [];
+    let lastKecStats = [];
+    let lastAktif = 0, lastNon = 0;
+    let jenisChart = null, koridorChart = null, kecHalteChart = null, rasioChart = null;
+
+    const warnaKoridor = {
+      'Koridor 1': '#1e3a8a',
+      'Koridor 2': '#ef4444',
+      'Koridor 3': '#a855f7',
+      'Koridor 4': '#facc15'
+    };
+
+    const infoKoridor = {
+      'Koridor 1': { tarif: 'Rp2.000', jam: '06.00 – 18.00 WIB', rute: 'Jatiuwung – Poris Plawad' },
+      'Koridor 2': { tarif: 'Rp2.000', jam: '06.00 – 18.00 WIB', rute: 'Poris Plawad – Cibodas' },
+      'Koridor 3': { tarif: 'Rp2.000', jam: '06.00 – 18.00 WIB', rute: 'Tangcity – CBD Ciledug' },
+      'Koridor 4': { tarif: 'Rp2.000', jam: '06.00 – 18.00 WIB', rute: 'M1 Bandara – Cadas' }
+    };
+
+    // Helper
+    function getChartColors() {
+      const isLight = document.body.classList.contains('light-mode');
+      return {
+        text: isLight ? '#334155' : '#ffffff',
+        muted: isLight ? '#475569' : 'rgba(255,255,255,0.75)',
+        grid: isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)',
+        donutBorder: isLight ? '#ffffff' : 'rgba(15, 23, 42, 0.85)'
+      };
+    }
+    function getKoridorText(p) {
+      return (p.kategori || p.koridor || p.trayek || p.rute || p.koridor_ || '').toString();
+    }
+    function matchKoridor(p, koridorVal) {
+      if (koridorVal === 'all') return true;
+      const text = getKoridorText(p).toLowerCase();
+      const target = koridorVal.toLowerCase();
+      const num = target.replace(/[^0-9]/g, '');
+      return text.includes(target) || (num && text.includes('k' + num)) || (num && text.trim() === num);
+    }
+    function isHalteAktif(p) {
+      return (p.status || '').toString().toLowerCase().trim() === 'aktif';
+    }
+
+    // Data kecamatan (MySQL + fallback)
+    const dataKecamatanDB = {
+      'Tangerang':     { luas: 15.227, penduduk: 165575, kepadatan: 10874 },
+      'Jatiuwung':     { luas: 14.523, penduduk: 107510, kepadatan: 7403 },
+      'Batuceper':     { luas: 8.527,  penduduk: 95474,  kepadatan: 11197 },
+      'Benda':         { luas: 25.044, penduduk: 85769,  kepadatan: 3425 },
+      'Cipondoh':      { luas: 17.691, penduduk: 231127, kepadatan: 13065 },
+      'Ciledug':       { luas: 8.623,  penduduk: 150190, kepadatan: 17417 },
+      'Karawaci':      { luas: 13.172, penduduk: 193480, kepadatan: 14689 },
+      'Periuk':        { luas: 11.463, penduduk: 144640, kepadatan: 12618 },
+      'Cibodas':       { luas: 8.979,  penduduk: 158036, kepadatan: 17601 },
+      'Neglasari':     { luas: 14.179, penduduk: 124907, kepadatan: 8809 },
+      'Pinang':        { luas: 22.271, penduduk: 186671, kepadatan: 8382 },
+      'Karang Tengah': { luas: 10.153, penduduk: 117440, kepadatan: 11567 },
+      'Larangan':      { luas: 8.501,  penduduk: 151860, kepadatan: 17864 }
+    };
+
+    function renderTabelKecamatan(rows, sourceLabel) {
+      document.getElementById('db-source-badge').textContent = sourceLabel;
+      document.getElementById('kecamatan-db-table-body').innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${r.kecamatan}</strong></td>
+          <td>${Number(r.luas).toLocaleString('id-ID', { maximumFractionDigits: 3 })}</td>
+          <td>${Number(r.penduduk).toLocaleString('id-ID')}</td>
+          <td>${Number(r.kepadatan).toLocaleString('id-ID')}</td>
+        </tr>
+      `).join('');
+    }
+
+    fetch('get_kecamatan.php')
+      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+      .then(rows => {
+        if (Array.isArray(rows) && rows.length > 0) renderTabelKecamatan(rows, 'Sumber: MySQL Database');
+        else throw new Error();
+      })
+      .catch(() => {
+        const fallbackRows = Object.entries(dataKecamatanDB).map(([kecamatan, val]) => ({
+          kecamatan, luas: val.luas, penduduk: val.penduduk, kepadatan: val.kepadatan
+        }));
+        renderTabelKecamatan(fallbackRows, 'Sumber: Data Lokal (BPS 2023)');
+      });
+
+    // Fasilitas umum
+    function renderPendidikanFeature(f) {
+      if (!f.geometry || f.geometry.type !== 'Point') return;
+      const p = f.properties || {};
+      const [lng, lat] = f.geometry.coordinates;
+      allFasumCoords.push({ lat, lng, tipe: 'Pendidikan' });
+
+      const nama = p.name || p.official_name || 'Fasilitas Pendidikan';
+      const jenisMap = { school: 'Sekolah', university: 'Universitas', college: 'Perguruan Tinggi / Akademi', kindergarten: 'TK / PAUD' };
+      const jenis = jenisMap[p.amenity] || p.kategori || 'Pendidikan';
+
+      const alamatBagian = [];
+      if (p['addr:full']) alamatBagian.push(p['addr:full']);
+      if (p['addr:street']) alamatBagian.push(p['addr:street'] + (p['addr:housenumber'] ? ' No. ' + p['addr:housenumber'] : ''));
+      if (p['addr:city']) alamatBagian.push(p['addr:city']);
+      const alamat = alamatBagian.length ? alamatBagian.join(', ') : 'Kota Tangerang';
+
+      let extraInfo = '';
+      if (p.operator) extraInfo += `<div><strong>Pengelola:</strong> ${p.operator}</div>`;
+      if (p.phone) extraInfo += `<div><strong>Telepon:</strong> ${p.phone}</div>`;
+      if (p.opening_hours) extraInfo += `<div><strong>Jam Buka:</strong> ${p.opening_hours}</div>`;
+      if (p.website) {
+        const url = p.website.startsWith('http') ? p.website : `https://${p.website}`;
+        extraInfo += `<div><strong>Website:</strong> <a href="${url}" target="_blank" rel="noopener">${p.website}</a></div>`;
+      }
+
+      const icon = L.divIcon({ className: 'custom-fasum', html: `<div class="fasum-icon">🏫</div>`, iconSize: [20, 20], iconAnchor: [10, 10] });
+      L.marker([lat, lng], { icon })
+        .bindPopup(`<div class="popup-box"><h4>🏫 ${nama}</h4><hr class="popup-hr"/><div><strong>Kategori:</strong> ${jenis}</div><div><strong>Alamat:</strong> ${alamat}</div>${extraInfo}</div>`)
+        .addTo(sekolahLayer);
+    }
+
+    const dataFasilitasUmum = [
+      { nama: "RSUD Kota Tangerang", jenis: "Rumah Sakit", lat: -6.2054, lng: 106.6409, alamat: "Jl. Pulau Putri Raya, Kelapa Indah", layer: kesehatLayer, icon: "🏥" },
+      { nama: "RSUD Kabupaten Tangerang", jenis: "Rumah Sakit", lat: -6.1705, lng: 106.6353, alamat: "Jl. Jend. Ahmad Yani No. 9, Sukaasih", layer: kesehatLayer, icon: "🏥" },
+      { nama: "RS Awal Bros Tangerang", jenis: "Rumah Sakit", lat: -6.2102, lng: 106.6295, alamat: "Jl. MH. Thamrin No. 3, Kebon Nanas", layer: kesehatLayer, icon: "🏥" },
+      { nama: "RS Sari Asih Karawaci", jenis: "Rumah Sakit", lat: -6.2036, lng: 106.6177, alamat: "Jl. Imam Bonjol No. 38, Sukajadi", layer: kesehatLayer, icon: "🏥" },
+      { nama: "Puskesmas Sukasari", jenis: "Puskesmas", lat: -6.1856, lng: 106.6368, alamat: "Jl. Veteran No. 1, Sukasari", layer: kesehatLayer, icon: "🏥" },
+      { nama: "Puskesmas Cipondoh", jenis: "Puskesmas", lat: -6.1843, lng: 106.6787, alamat: "Jl. KH. Hasyim Ashari, Cipondoh", layer: kesehatLayer, icon: "🏥" },
+      { nama: "Puskesmas Ciledug", jenis: "Puskesmas", lat: -6.2355, lng: 106.7068, alamat: "Jl. Hos. Cokroaminoto, Ciledug", layer: kesehatLayer, icon: "🏥" },
+      { nama: "Puskesmas Cibodasari", jenis: "Puskesmas", lat: -6.2041, lng: 106.6095, alamat: "Jl. Prambanan Raya, Cibodas", layer: kesehatLayer, icon: "🏥" },
+      { nama: "Tangcity Mall", jenis: "Mall", lat: -6.1934, lng: 106.6344, alamat: "Jl. Jend. Sudirman No. 1, Cikokol", layer: mallLayer, icon: "🛍️" },
+      { nama: "Balekota Mall", jenis: "Mall", lat: -6.1783, lng: 106.6521, alamat: "Jl. Jend. Sudirman Km. 10, Buaran Indah", layer: mallLayer, icon: "🛍️" },
+      { nama: "Metropolis Town Square", jenis: "Mall", lat: -6.1947, lng: 106.6352, alamat: "Jl. Hartono Raya, Kelapa Indah", layer: mallLayer, icon: "🛍️" },
+      { nama: "CBD Ciledug Family Mall", jenis: "Mall", lat: -6.2325, lng: 106.7042, alamat: "Jl. Hos. Cokroaminoto No. 93, Karang Tengah", layer: mallLayer, icon: "🛍️" },
+      { nama: "Ramayana Cimone", jenis: "Mall", lat: -6.1872, lng: 106.6097, alamat: "Jl. Merdeka No. 1, Cimone", layer: mallLayer, icon: "🛍️" },
+      { nama: "Icon Walk Cimone", jenis: "Mall", lat: -6.1887, lng: 106.6085, alamat: "Jl. Raya Merdeka, Cimone Jaya", layer: mallLayer, icon: "🛍️" }
+    ];
+
+    dataFasilitasUmum.forEach(item => {
+      allFasumCoords.push({ lat: item.lat, lng: item.lng, tipe: item.jenis });
+      const icon = L.divIcon({ className: 'custom-fasum', html: `<div class="fasum-icon">${item.icon}</div>`, iconSize: [20, 20], iconAnchor: [10, 10] });
+      L.marker([item.lat, item.lng], { icon })
+        .bindPopup(`<div class="popup-box"><h4>${item.icon} ${item.nama}</h4><hr class="popup-hr"/><div><strong>Kategori:</strong> ${item.jenis}</div><div><strong>Alamat:</strong> ${item.alamat}</div></div>`)
+        .addTo(item.layer);
+    });
+
+    fetch('tangerang_fasilitas_bersih.geojson')
+      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+      .then(geo => { geo.features.forEach(renderPendidikanFeature); hitungCakupanFasum(); })
+      .catch(() => hitungCakupanFasum());
+
+    // Muat batas kecamatan GeoJSON
+    fetch('kecamatan_statistik.geojson')
+      .then(res => res.json())
+      .then(geo => {
+        L.geoJSON(geo, {
+          pane: 'kecamatanPane',
+          style: f => {
+            const rasio = f.properties.halte_per_10rb || 0;
+            return {
+              fillColor: rasio === 0 ? '#dc3545' : rasio < 0.5 ? '#fd7e14' : '#0dcaf0',
+              weight: 0.8, opacity: 0.85, color: '#ffffff', fillOpacity: 0.5
+            };
+          },
+          onEachFeature: (f, layer) => {
+            const p = f.properties;
+            const db = dataKecamatanDB[p.kecamatan] || {};
+            const pendudukVal = p.penduduk || db.penduduk;
+            const luasVal = p.luas_km2 || db.luas;
+            const padatVal = p.kepadatan_km2 || db.kepadatan;
+
+            layer.bindTooltip(
+              `<strong>Kec. ${p.kecamatan}</strong><br/>` +
+              `Luas: ${luasVal ? Number(luasVal).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' km²' : '-'}<br/>` +
+              `Penduduk: ${pendudukVal ? Number(pendudukVal).toLocaleString('id-ID') + ' jiwa' : '-'} (2023)<br/>` +
+              `Kepadatan: ${padatVal ? Number(padatVal).toLocaleString('id-ID') + ' jiwa/km²' : '-'}<br/>` +
+              `<hr style="margin:4px 0; border:none; border-top:1px solid #cbd5e1;"/>` +
+              `Halte: ${p.jml_halte} (${p.jml_halte_aktif} aktif)<br/>` +
+              `Rasio: ${p.halte_per_10rb} / 10rb jiwa`,
+              { sticky: true }
+            );
+          }
+        }).addTo(kecamatanLayer);
+
+        lastKecStats = geo.features.map(f => ({
+          nama: f.properties.kecamatan,
+          jml: f.properties.jml_halte || 0,
+          rasio: f.properties.halte_per_10rb || 0
+        }));
+
+        const blankSpots = lastKecStats.filter(s => s.jml === 0);
+        document.getElementById('kpi-blank').textContent = blankSpots.length;
+        document.getElementById('kpi-blank-names').textContent = blankSpots.length ? blankSpots.map(b => b.nama).join(', ') : 'Semua terlayani';
+        renderKecamatanCharts(lastKecStats);
+      })
+      .catch(() => console.warn('File kecamatan_statistik.geojson belum ditemukan.'));
+
+    // Muat rute Bus Tayo
+    fetch('rute_tayo.geojson')
+      .then(res => res.json())
+      .then(geo => { allRuteData = geo.features; renderRute(); })
+      .catch(() => console.warn('File rute_tayo.geojson belum ditemukan.'));
+
+    // Muat titik halte (MySQL + fallback GeoJSON)
+    function muatHalteDariGeoJSON() {
+      fetch('halte_bersih.geojson')
+        .then(res => res.json())
+        .then(geo => {
+          allHalteData = geo.features;
+          renderHalte();
+          updateKoridorTableAndChart();
+          hitungCakupanFasum();
+        })
+        .catch(err => console.error('Gagal memuat halte_bersih.geojson:', err));
+    }
+
+    fetch('get_halte.php')
+      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+      .then(rows => {
+        if (!Array.isArray(rows) || rows.length === 0) throw new Error();
+        allHalteData = rows
+          .filter(r => r.lat !== null && r.lon !== null && !isNaN(parseFloat(r.lat)) && !isNaN(parseFloat(r.lon)))
+          .map(r => ({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [parseFloat(r.lon), parseFloat(r.lat)] },
+            properties: {
+              id: r.id,
+              nama_halte: r.nama_halte,
+              tipe_halte: r.jenis,
+              status: r.status,
+              koridor: r.koridor,
+              kelurahan: r.kelurahan,
+              kecamatan: r.kecamatan
+            }
+          }));
+        renderHalte();
+        updateKoridorTableAndChart();
+        hitungCakupanFasum();
+      })
+      .catch(() => {
+        console.warn('Koneksi get_halte.php gagal, menggunakan fallback halte_bersih.geojson');
+        muatHalteDariGeoJSON();
+      });
+
+    // Render rute
+    function renderRute() {
+      const koridorVal = document.getElementById('filter-koridor').value;
+      koridor1Layer.clearLayers();
+      koridor2Layer.clearLayers();
+      koridor3Layer.clearLayers();
+      koridor4Layer.clearLayers();
+
+      allRuteData.forEach(f => {
+        const p = f.properties || {};
+        const text = (p.koridor || p.nama || p.trayek || p.name || '').toString().toLowerCase();
+        if (koridorVal !== 'all' && !text.includes(koridorVal.toLowerCase())) return;
+
+        let targetLayer = koridor1Layer;
+        let color = warnaKoridor['Koridor 1'];
+        if (text.includes('koridor 2')) { targetLayer = koridor2Layer; color = warnaKoridor['Koridor 2']; }
+        else if (text.includes('koridor 3')) { targetLayer = koridor3Layer; color = warnaKoridor['Koridor 3']; }
+        else if (text.includes('koridor 4')) { targetLayer = koridor4Layer; color = warnaKoridor['Koridor 4']; }
+
+        L.geoJSON(f, { style: { color, weight: 4, opacity: 0.9 } })
+          .bindPopup(`
+            <div class="popup-box">
+              <h4>${p.koridor || p.nama || p.trayek || p.name || 'Rute Bus Tayo'}</h4>
+              <hr class="popup-hr"/>
+              <div><strong>Tarif:</strong> Rp2.000 / perjalanan</div>
+              <div><strong>Arah:</strong> ${p.arah || p.keterangan || '-'}</div>
+              <div><strong>Panjang:</strong> ${p.panjang || p.jarak || p.length || '-'}</div>
+              <div><strong>Jam Ops:</strong> ${p.jam_operasional || p.jam || '06.00 – 18.00 WIB'}</div>
+              <div><strong>Lintasan:</strong> ${p.rute || p.jalan || p.deskripsi || '-'}</div>
+            </div>
+          `).addTo(targetLayer);
+      });
+    }
+
+    // Render halte & buffer
+    function renderHalte() {
+      const koridorVal = document.getElementById('filter-koridor').value;
+      const statusVal = document.getElementById('filter-status').value;
+
+      halteAktifLayer.clearLayers();
+      halteNonLayer.clearLayers();
+      buffer400Layer.clearLayers();
+      buffer800Layer.clearLayers();
+      allHalteMarkers = [];
+
+      const filtered = allHalteData.filter(f => {
+        const p = f.properties || {};
+        return matchKoridor(p, koridorVal) && (statusVal === 'all' || (statusVal === 'aktif' ? isHalteAktif(p) : !isHalteAktif(p)));
+      });
+
+      let aktif = 0, non = 0;
+      filtered.forEach(f => {
+        const p = f.properties || {};
+        const [lng, lat] = f.geometry.coordinates;
+        const isAktif = isHalteAktif(p);
+        if (isAktif) aktif++; else non++;
+
+        const namaHalte = p.nama_halte || p.nama || 'Halte Bus Tayo';
+        const kor = getKoridorText(p) || 'Belum terpetakan';
+        const kelurahan = p.kelurahan_ || p.kelurahan || '';
+        const kecamatan = p.kecamatan_ || p.kecamatan || '';
+        const lokasiBagian = [];
+        if (kelurahan && kelurahan !== '-') lokasiBagian.push(`Kel. ${kelurahan}`);
+        if (kecamatan && kecamatan !== '-') lokasiBagian.push(`Kec. ${kecamatan}`);
+        const lokasi = lokasiBagian.length ? lokasiBagian.join(', ') : (p.lokasi || p.alamat || 'Kota Tangerang');
+        const info = infoKoridor[kor] || { tarif: 'Rp2.000', jam: '06.00 – 18.00 WIB', rute: '-' };
+
+        if (isAktif) {
+          L.circle([lat, lng], { radius: 400, color: '#facc15', weight: 1.2, fillColor: '#facc15', fillOpacity: 0.22, interactive: false }).addTo(buffer400Layer);
+          L.circle([lat, lng], { radius: 800, color: '#1e3a8a', weight: 1.2, fillColor: '#1e3a8a', fillOpacity: 0.18, interactive: false }).addTo(buffer800Layer);
+        }
+
+        const marker = L.circleMarker([lat, lng], {
+          radius: p.tipe_halte === 'Halte' ? 7 : 5.5,
+          fillColor: isAktif ? '#22c55e' : '#ef4444',
+          color: '#ffffff', weight: 1.5, fillOpacity: 1
+        }).bindPopup(`
+          <div class="popup-box">
+            <h4>${namaHalte}</h4>
+            <span class="badge-status ${isAktif ? 'badge-aktif' : 'badge-non'}">${isAktif ? 'Aktif' : 'Non-Aktif'}</span>
+            <hr class="popup-hr"/>
+            <div><strong>Koridor:</strong> ${kor}</div>
+            <div><strong>Lokasi:</strong> ${lokasi}</div>
+            <hr class="popup-hr"/>
+            <div><strong>Tarif:</strong> ${info.tarif} / perjalanan</div>
+            <div><strong>Pembayaran:</strong> QRIS, Tap Kartu (E-Money), &amp; Cash</div>
+            <div><strong>Jam Ops:</strong> ${info.jam}</div>
+          </div>
+        `);
+
+        marker.addTo(isAktif ? halteAktifLayer : halteNonLayer);
+        allHalteMarkers.push({ nama: namaHalte, koridor: kor, lat, lng, isAktif, marker });
+      });
+
+      lastAktif = aktif; lastNon = non;
+      document.getElementById('kpi-total').textContent = filtered.length;
+      document.getElementById('kpi-aktif').textContent = aktif;
+      document.getElementById('kpi-non').textContent = non;
+      updateStatusChart(aktif, non);
+    }
+
+    // Hitung cakupan fasilitas umum
+    function hitungCakupanFasum() {
+      const totalFasum = allFasumCoords.length;
+      document.getElementById('kpi-fasum').textContent = totalFasum;
+      const activeStops = allHalteData
+        .filter(f => isHalteAktif(f.properties || {}))
+        .map(f => L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]));
+      if (!activeStops.length || !totalFasum) return;
+
+      let dalam400 = 0, dalam800 = 0;
+      allFasumCoords.forEach(pt => {
+        const fasumLatLng = L.latLng(pt.lat, pt.lng);
+        let minDist = Infinity;
+        for (const stop of activeStops) {
+          const d = map.distance(fasumLatLng, stop);
+          if (d < minDist) minDist = d;
+          if (minDist <= 400) break;
+        }
+        if (minDist <= 400) dalam400++;
+        if (minDist <= 800) dalam800++;
+      });
+
+      document.getElementById('kpi-buf400').textContent = Math.round((dalam400 / totalFasum) * 100) + '%';
+      document.getElementById('kpi-buf800').textContent = Math.round((dalam800 / totalFasum) * 100) + '%';
+    }
+
+    // Grafik Chart.js
+    function updateStatusChart(aktif, non) {
+      const c = getChartColors();
+      if (jenisChart) jenisChart.destroy();
+      jenisChart = new Chart(document.getElementById('jenisChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Halte Aktif', 'Halte Non-Aktif'],
+          datasets: [{ data: [aktif, non], backgroundColor: ['#38bdf8', '#ef4444'], hoverBackgroundColor: ['#7dd3fc', '#f87171'], borderColor: c.donutBorder, borderWidth: 2 }]
+        },
+        options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { color: c.text, font: { size: 12 }, padding: 14 } } } }
+      });
+    }
+
+    function updateKoridorTableAndChart() {
+      const c = getChartColors();
+      const stats = { 'Koridor 1': { aktif: 0, non: 0, total: 0 }, 'Koridor 2': { aktif: 0, non: 0, total: 0 }, 'Koridor 3': { aktif: 0, non: 0, total: 0 }, 'Koridor 4': { aktif: 0, non: 0, total: 0 } };
+      allHalteData.forEach(f => {
+        const p = f.properties || {};
+        Object.keys(stats).forEach(k => {
+          if (matchKoridor(p, k)) { stats[k].total++; if (isHalteAktif(p)) stats[k].aktif++; else stats[k].non++; }
+        });
+      });
+
+      const ids = { 'Koridor 1': 'k1', 'Koridor 2': 'k2', 'Koridor 3': 'k3', 'Koridor 4': 'k4' };
+      Object.keys(ids).forEach(k => {
+        const code = ids[k];
+        document.getElementById(`tbl-${code}-aktif`).textContent = stats[k].aktif;
+        document.getElementById(`tbl-${code}-non`).textContent = stats[k].non;
+        document.getElementById(`tbl-${code}`).textContent = stats[k].total + ' halte';
+      });
+
+      if (koridorChart) koridorChart.destroy();
+      koridorChart = new Chart(document.getElementById('koridorChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(stats),
+          datasets: [
+            { label: 'Aktif', data: Object.values(stats).map(s => s.aktif), backgroundColor: '#38bdf8', borderRadius: 4 },
+            { label: 'Non-Aktif', data: Object.values(stats).map(s => s.non), backgroundColor: '#ef4444', borderRadius: 4 }
+          ]
+        },
+        options: {
+          plugins: { legend: { labels: { color: c.text, font: { size: 11 } } } },
+          scales: { x: { stacked: true, ticks: { color: c.text }, grid: { display: false } }, y: { stacked: true, ticks: { color: c.muted }, grid: { color: c.grid }, beginAtZero: true } }
+        }
+      });
+    }
+
+    function renderKecamatanCharts(stats) {
+      const c = getChartColors();
+      const sortedHalte = [...stats].sort((a, b) => b.jml - a.jml);
+      if (kecHalteChart) kecHalteChart.destroy();
+      kecHalteChart = new Chart(document.getElementById('kecHalteChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: sortedHalte.map(s => s.nama),
+          datasets: [{ label: 'Jumlah Halte', data: sortedHalte.map(s => s.jml), backgroundColor: sortedHalte.map(s => s.jml === 0 ? '#ef4444' : s.jml < 5 ? '#fdba74' : '#38bdf8'), borderRadius: 4 }]
+        },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { ticks: { color: c.muted }, grid: { color: c.grid }, beginAtZero: true }, y: { ticks: { color: c.text, font: { size: 10 } }, grid: { display: false } } } }
+      });
+
+      const sortedRasio = [...stats].sort((a, b) => b.rasio - a.rasio);
+      if (rasioChart) rasioChart.destroy();
+      rasioChart = new Chart(document.getElementById('rasioChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: sortedRasio.map(s => s.nama),
+          datasets: [{ label: 'Halte / 10.000 Jiwa', data: sortedRasio.map(s => s.rasio), backgroundColor: sortedRasio.map(s => s.rasio === 0 ? '#ef4444' : s.rasio < 0.5 ? '#fdba74' : '#38bdf8'), borderRadius: 4 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: c.text, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: c.muted }, grid: { color: c.grid }, beginAtZero: true } } }
+      });
+    }
+
+    // Toggle tema
+    const toggleBtn = document.getElementById('theme-toggle');
+    function applyTheme(isLight) {
+      document.body.classList.toggle('light-mode', isLight);
+      toggleBtn.textContent = isLight ? '🌙 Dark Mode' : '☀️ Day Mode';
+      localStorage.setItem('tangsit-theme', isLight ? 'light' : 'dark');
+      if (allHalteData.length) { updateStatusChart(lastAktif, lastNon); updateKoridorTableAndChart(); }
+      if (lastKecStats.length) renderKecamatanCharts(lastKecStats);
+    }
+    toggleBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('light-mode')));
+    if (localStorage.getItem('tangsit-theme') === 'light') applyTheme(true);
+
+    // Pencarian & filter
+    document.getElementById('search-halte').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      const box = document.getElementById('search-results');
+      if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      const matches = allHalteMarkers.filter(h => h.nama.toLowerCase().includes(q)).slice(0, 8);
+      if (!matches.length) {
+        box.innerHTML = `<div class="search-item" style="opacity:0.6; cursor:default;">Halte tidak ditemukan</div>`;
+      } else {
+        box.innerHTML = matches.map((h, i) => `<div class="search-item" data-idx="${i}"><span>${h.nama}</span><span style="font-size:0.7rem; opacity:0.65;">${h.koridor}</span></div>`).join('');
+        box.querySelectorAll('.search-item').forEach((el, i) => {
+          el.addEventListener('click', () => {
+            const target = matches[i];
+            document.getElementById('peta').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => { map.flyTo([target.lat, target.lng], 16); target.marker.openPopup(); }, 350);
+          });
+        });
+      }
+      box.style.display = 'block';
+    });
+
+    document.querySelectorAll('#koridor-table-body tr').forEach(row => {
+      row.addEventListener('click', () => {
+        document.getElementById('filter-koridor').value = row.getAttribute('data-koridor');
+        renderHalte(); renderRute();
+        document.getElementById('peta').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('filter-koridor').addEventListener('change', () => { renderHalte(); renderRute(); });
+    document.getElementById('filter-status').addEventListener('change', renderHalte);
+  </script>
+</body>
+</html>
